@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Graebridge Advisory — Private Banking, Business Coaching, and Value Creation for Business Owners.">
+<title>Graebridge Advisory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#152238;--navy-mid:#1e3152;--navy-light:#243a5e;
+  --silver:#b8c0cc;--silver-light:#d6dce6;
+  --gold:#b8933a;--gold-light:#d4ae5c;
+  --white:#f4f1eb;--muted:#8a96a8;
+}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--silver-light);font-family:'Jost',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:'Jost',sans-serif}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3.5rem;background:rgba(21,34,56,0.97);backdrop-filter:blur(14px);border-bottom:0.5px solid rgba(184,147,58,0.2)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:400;letter-spacing:0.22em;color:var(--silver-light);text-transform:uppercase;cursor:pointer;border:none;background:none}
+.nav-links{display:flex;gap:0;align-items:center}
+.nav-link{font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);padding:0.5rem 1rem;cursor:pointer;transition:color 0.25s;border:none;background:none;font-family:'Jost',sans-serif;font-weight:300}
+.nav-link:hover{color:var(--gold-light)}
+.nav-dropdown{position:relative}
+.nav-dropdown-menu{display:none;position:absolute;top:calc(100% + 1px);left:0;background:rgba(18,29,48,0.99);border:0.5px solid rgba(184,147,58,0.2);min-width:230px;padding:0.5rem 0;z-index:300}
+.nav-dropdown:hover .nav-dropdown-menu{display:block}
+.nav-dropdown-item{display:block;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);padding:0.65rem 1.25rem;cursor:pointer;transition:color 0.2s;white-space:nowrap;border:none;background:none;width:100%;text-align:left;font-family:'Jost',sans-serif}
+.nav-dropdown-item:hover{color:var(--gold-light);background:rgba(255,255,255,0.03)}
+.nav-cta{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;border:0.5px solid var(--gold);color:var(--gold-light);padding:0.5rem 1.3rem;cursor:pointer;transition:all 0.3s;margin-left:1rem;background:none;font-family:'Jost',sans-serif}
+.nav-cta:hover{background:var(--gold);color:var(--navy)}
+
+/* ── MOBILE NAV ── */
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;border:none;background:none;padding:4px}
+.nav-hamburger span{display:block;width:22px;height:1px;background:var(--silver)}
+.mobile-menu{display:none;position:fixed;top:56px;left:0;right:0;background:rgba(18,29,48,0.99);border-bottom:0.5px solid rgba(184,147,58,0.2);z-index:199;padding:1rem 0}
+.mobile-menu.open{display:block}
+.mobile-menu-item{display:block;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);padding:0.75rem 2rem;cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:'Jost',sans-serif;transition:color 0.2s}
+.mobile-menu-item:hover{color:var(--gold-light)}
+.mobile-menu-sub{padding-left:3rem;font-size:0.66rem}
+
+/* ── PAGES ── */
+.page{display:none;min-height:100vh;padding-top:60px}
+.page.active{display:block;animation:pageIn 0.45s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SHARED ── */
+.container{max-width:1100px;margin:0 auto;padding:0 3.5rem}
+.hero-section{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6rem 3.5rem 4rem;position:relative;overflow:hidden}
+.hero-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 65% 55% at 50% 52%,rgba(36,58,94,0.55) 0%,transparent 70%);pointer-events:none}
+.sub-hero{min-height:52vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:5rem 3.5rem 3rem;position:relative;overflow:hidden}
+.sub-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 55%,rgba(36,58,94,0.5) 0%,transparent 70%);pointer-events:none}
+.eyebrow{font-size:0.68rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.75rem;position:relative}
+.display{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,6.5vw,5.5rem);font-weight:300;line-height:1.07;color:var(--white);letter-spacing:0.02em;margin-bottom:1.25rem;position:relative}
+.display em{font-style:italic;color:var(--silver)}
+.display-sm{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4.5vw,4rem);font-weight:300;line-height:1.1;color:var(--white);letter-spacing:0.02em;margin-bottom:1.25rem;position:relative}
+.display-sm em{font-style:italic;color:var(--silver)}
+.rule{width:50px;height:1px;background:var(--gold);margin:0 auto 1.75rem}
+.rule.left{margin:0 0 1.75rem}
+.lead{max-width:560px;font-size:0.96rem;color:var(--muted);line-height:1.9;position:relative}
+.h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:400;color:var(--white);line-height:1.18;margin-bottom:1.25rem}
+.h3{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:500;color:var(--white);margin-bottom:0.65rem;letter-spacing:0.02em}
+.body-text{font-size:0.88rem;color:var(--muted);line-height:1.9}
+.section{padding:5.5rem 0}
+.section-alt{background:var(--navy-mid);padding:5.5rem 0;border-top:0.5px solid rgba(184,147,58,0.12);border-bottom:0.5px solid rgba(184,147,58,0.12)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:rgba(184,147,58,0.1)}
+.two-col-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5px;background:rgba(184,147,58,0.1)}
+.card{background:var(--navy);padding:2.25rem 2rem;transition:background 0.35s}
+.card:hover{background:var(--navy-mid)}
+.card-alt{background:var(--navy-mid);padding:2.25rem 2rem;transition:background 0.35s}
+.card-alt:hover{background:var(--navy-light)}
+.card-num{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:rgba(184,147,58,0.18);font-weight:300;margin-bottom:0.5rem;line-height:1}
+.tag{font-size:0.64rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem}
+.bullet-list{list-style:none;margin-top:0.85rem}
+.bullet-list li{font-size:0.76rem;color:var(--muted);padding:0.22rem 0 0.22rem 1rem;position:relative}
+.bullet-list li::before{content:'—';position:absolute;left:0;color:var(--gold);opacity:0.45}
+.btn-primary{font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;background:var(--gold);color:var(--navy);padding:0.8rem 2.2rem;font-family:'Jost',sans-serif;font-weight:500;cursor:pointer;transition:all 0.3s;border:none}
+.btn-primary:hover{background:var(--gold-light)}
+.btn-ghost{font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;border:0.5px solid rgba(184,192,204,0.35);color:var(--silver);padding:0.8rem 2.2rem;cursor:pointer;transition:all 0.3s;background:none;font-family:'Jost',sans-serif}
+.btn-ghost:hover{border-color:var(--silver-light);color:var(--white)}
+.btn-row{display:flex;gap:1.25rem;flex-wrap:wrap}
+.quote-block{font-family:'Cormorant Garamond',serif;font-size:clamp(1.2rem,2vw,1.65rem);font-weight:300;font-style:italic;color:var(--silver-light);line-height:1.55;border-left:2px solid var(--gold);padding-left:1.75rem}
+.quote-attr{display:block;font-family:'Jost',sans-serif;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-top:1.25rem;font-style:normal}
+.service-intro{display:grid;grid-template-columns:1.1fr 0.9fr;gap:5rem;align-items:start;padding:4.5rem 0}
+
+/* ── HOME ── */
+.bank-banner{background:var(--navy-mid);border-top:0.5px solid rgba(184,147,58,0.22);border-bottom:0.5px solid rgba(184,147,58,0.22);padding:1.6rem 3.5rem;text-align:center}
+.bank-banner-text{font-family:'Cormorant Garamond',serif;font-size:0.98rem;font-style:italic;color:var(--silver)}
+.bank-banner-text strong{font-style:normal;font-weight:400;font-family:'Jost',sans-serif;font-size:0.66rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:0.35rem}
+.offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:rgba(184,147,58,0.1);margin-top:3.5rem}
+.offer-card{background:var(--navy);padding:2rem 1.75rem;cursor:pointer;transition:all 0.35s;border-bottom:2px solid transparent}
+.offer-card:hover{background:var(--navy-mid);border-bottom-color:var(--gold)}
+.offer-arrow{font-size:0.7rem;letter-spacing:0.1em;color:var(--gold);margin-top:1rem;opacity:0;transition:opacity 0.3s}
+.offer-card:hover .offer-arrow{opacity:1}
+
+/* ── STATS ── */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5px;background:rgba(184,147,58,0.08)}
+.stat-box{background:var(--navy);padding:2rem 1rem;text-align:center}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--white);line-height:1}
+.stat-label{font-size:0.63rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-top:0.5rem}
+
+/* ── TEAM ── */
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.team-card{background:var(--navy-mid);padding:3rem 2.5rem;border-bottom:3px solid transparent;transition:border-color 0.4s}
+.team-card:hover{border-bottom-color:var(--gold)}
+.team-name{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:400;color:var(--white);margin-bottom:0.25rem}
+.team-title{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.team-bio{font-size:0.84rem;color:var(--muted);line-height:1.9;margin-bottom:1.25rem}
+.pills{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.25rem}
+.pill{font-size:0.63rem;letter-spacing:0.12em;text-transform:uppercase;border:0.5px solid rgba(184,147,58,0.3);color:var(--gold);padding:0.28rem 0.7rem}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;padding:4rem 0}
+.form-group{margin-bottom:1.4rem}
+.form-label{font-size:0.66rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:0.45rem}
+.form-input{width:100%;background:rgba(255,255,255,0.04);border:0.5px solid rgba(184,192,204,0.18);color:var(--silver-light);font-family:'Jost',sans-serif;font-size:0.88rem;font-weight:300;padding:0.72rem 1rem;transition:border-color 0.25s;outline:none;-webkit-appearance:none}
+.form-input:focus{border-color:rgba(184,147,58,0.5)}
+.form-input::placeholder{color:var(--muted);opacity:0.5}
+textarea.form-input{min-height:120px;resize:vertical}
+select.form-input option{background:var(--navy-mid)}
+.ci-label{font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem}
+.ci-val{font-size:0.9rem;color:var(--silver-light);margin-bottom:1.75rem}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);border-top:0.5px solid rgba(184,147,58,0.12);padding:2rem 3.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:0.9rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted)}
+.footer-copy{font-size:0.66rem;color:var(--muted)}
+.footer-disc{font-size:0.61rem;color:rgba(138,150,168,0.45);max-width:480px;text-align:right;line-height:1.6}
+
+/* ── RESPONSIVE ── */
+@media(max-width:860px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+  .nav-cta{display:none}
+  .container{padding:0 1.5rem}
+  .hero-section,.sub-hero{padding:5rem 1.5rem 3rem}
+  .two-col,.two-col-grid,.service-intro,.contact-grid,.team-grid{grid-template-columns:1fr!important;gap:2.5rem}
+  .three-col,.offer-grid{grid-template-columns:1fr!important}
+  .stat-row{grid-template-columns:repeat(2,1fr)}
+  .bank-banner{padding:1.5rem}
+  footer{padding:1.5rem;flex-direction:column;text-align:center}
+  .footer-disc{text-align:center;max-width:100%}
+  .section,.section-alt{padding:4rem 0}
+}
+@media(max-width:480px){
+  .display{font-size:2.4rem}
+  .display-sm{font-size:2rem}
+  .stat-row{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <button class="nav-logo" onclick="showPage('home')">Graebridge</button>
+  <div class="nav-links">
+    <button class="nav-link" onclick="showPage('home')">Home</button>
+    <div class="nav-dropdown">
+      <button class="nav-link">Services ▾</button>
+      <div class="nav-dropdown-menu">
+        <button class="nav-dropdown-item" onclick="showPage('banking')">Private Banking &amp; Credit</button>
+        <button class="nav-dropdown-item" onclick="showPage('coaching')">Business Coaching &amp; Value Creation</button>
+        <button class="nav-dropdown-item" onclick="showPage('exit')">Exit Planning &amp; M&amp;A</button>
+        <button class="nav-dropdown-item" onclick="showPage('wealth')">Wealth Integration</button>
+        <button class="nav-dropdown-item" onclick="showPage('legacy')">Family &amp; Legacy Planning</button>
+        <button class="nav-dropdown-item" onclick="showPage('treasury')">Treasury &amp; Risk Management</button>
+      </div>
+    </div>
+    <button class="nav-link" onclick="showPage('team')">Our Team</button>
+    <button class="nav-link" onclick="showPage('contact')">Contact</button>
+  </div>
+  <button class="nav-hamburger" onclick="toggleMobile()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <button class="nav-cta" onclick="showPage('contact')">Engage Us</button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-item" onclick="showPage('home');closeMobile()">Home</button>
+  <button class="mobile-menu-item" onclick="showPage('banking');closeMobile()">— Private Banking &amp; Credit</button>
+  <button class="mobile-menu-item" onclick="showPage('coaching');closeMobile()">— Business Coaching</button>
+  <button class="mobile-menu-item" onclick="showPage('exit');closeMobile()">— Exit Planning &amp; M&amp;A</button>
+  <button class="mobile-menu-item" onclick="showPage('wealth');closeMobile()">— Wealth Integration</button>
+  <button class="mobile-menu-item" onclick="showPage('legacy');closeMobile()">— Family &amp; Legacy</button>
+  <button class="mobile-menu-item" onclick="showPage('treasury');closeMobile()">— Treasury &amp; Risk</button>
+  <button class="mobile-menu-item" onclick="showPage('team');closeMobile()">Our Team</button>
+  <button class="mobile-menu-item" onclick="showPage('contact');closeMobile()">Contact</button>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     HOME
+═══════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <div class="hero-section">
+    <p class="eyebrow">Private Banking · Business Advisory · Value Creation</p>
+    <h1 class="display">The Advisor Your<br><em>Private Bank Trusts</em></h1>
+    <div class="rule"></div>
+    <p class="lead">Graebridge occupies a rare position — a trusted partner to private banks and the business owners they serve. We help owners build, protect, and transfer the enterprises they have spent a lifetime creating.</p>
+    <div style="display:flex;gap:1.25rem;margin-top:2.5rem;flex-wrap:wrap;justify-content:center;position:relative">
+      <button class="btn-primary" onclick="showPage('team')">Meet the Team</button>
+      <button class="btn-ghost" onclick="showPage('contact')">Begin a Conversation</button>
+    </div>
+  </div>
+
+  <div class="bank-banner">
+    <div class="bank-banner-text">
+      <strong>Preferred Advisory Resource for Select Private Banking Institutions</strong>
+      Graebridge extends the reach of private banking relationships — not as an exclusive partner, but as the resource banks trust most when their clients need more than a bank alone can provide.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="two-col" style="align-items:center">
+        <div>
+          <p class="eyebrow">Our Philosophy</p>
+          <h2 class="h2">One Trusted Voice Across the Entire Picture</h2>
+          <div class="rule left"></div>
+          <p class="body-text">Private banks are exceptional at what they do. What they rarely have bandwidth to do is go deep on the operating business behind the balance sheet — the strategic decisions, leadership gaps, and value-creation opportunities that determine what that wealth ultimately becomes.</p>
+          <br>
+          <p class="body-text">Graebridge fills that space. We are the advisor who holds the full picture — and who makes the private banking relationship more valuable as a result.</p>
+          <br>
+          <button class="btn-ghost" onclick="showPage('team')" style="margin-top:0.25rem">About Our Team →</button>
+        </div>
+        <div>
+          <p class="quote-block">"The most consequential financial decisions a business owner makes are rarely financial decisions at all. They are strategic ones — about growth, leadership, timing, and purpose. Getting those right is what we do."<span class="quote-attr">Graebridge Advisory Principles</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-alt">
+    <div class="container">
+      <p class="eyebrow">What We Do</p>
+      <h2 class="h2">Six Integrated Areas of Practice</h2>
+      <div class="rule left"></div>
+      <p class="body-text">Each offering is a distinct practice — deployed individually or in combination as your situation requires.</p>
+      <div class="offer-grid">
+        <div class="offer-card" onclick="showPage('banking')">
+          <div class="tag">01</div>
+          <div class="h3">Private Banking &amp; Credit</div>
+          <p class="body-text" style="font-size:0.8rem">Bespoke credit, working capital, and structured lending that moves at the pace of your business.</p>
+          <div class="offer-arrow">Explore →</div>
+        </div>
+        <div class="offer-card" onclick="showPage('coaching')">
+          <div class="tag">02</div>
+          <div class="h3">Business Coaching &amp; Value Creation</div>
+          <p class="body-text" style="font-size:0.8rem">Strategic and operational work that builds enterprise value between today and the exit.</p>
+          <div class="offer-arrow">Explore →</div>
+        </div>
+        <div class="offer-card" onclick="showPage('exit')">
+          <div class="tag">03</div>
+          <div class="h3">Exit Planning &amp; M&amp;A</div>
+          <p class="body-text" style="font-size:0.8rem">Methodical preparation for ownership transition — to a buyer, partner, family, or management team.</p>
+          <div class="offer-arrow">Explore →</div>
+        </div>
+        <div class="offer-card" onclick="showPage('wealth')">
+          <div class="tag">04</div>
+          <div class="h3">Wealth Integration</div>
+          <p class="body-text" style="font-size:0.8rem">Connecting business assets and personal wealth into a single, coherent financial architecture.</p>
+          <div class="offer-arrow">Explore →</div>
+        </div>
+        <div class="offer-card" onclick="showPage('legacy')">
+          <div class="tag">05</div>
+          <div class="h3">Family &amp; Legacy Planning</div>
+          <p class="body-text" style="font-size:0.8rem">Transferring wealth and enterprise with intention — across generations and toward lasting purpose.</p>
+          <div class="offer-arrow">Explore →</div>
+        </div>
+        <div class="offer-card" onclick="showPage('treasury')">
+          <div class="tag">06</div>
+          <div class="h3">Treasury &amp; Risk Management</div>
+          <p class="body-text" style="font-size:0.8rem">Protecting the enterprise from the exposures that accumulate quietly over time.</p>
+          <div class="offer-arrow">Explore →</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container" style="text-align:center">
+      <p class="eyebrow">Combined Experience</p>
+      <h2 class="h2" style="max-width:580px;margin:0 auto 1.25rem">Decades at the Intersection of Banking, Business, and Ownership</h2>
+      <div class="rule"></div>
+      <div class="stat-row" style="max-width:900px;margin:2rem auto 0">
+        <div class="stat-box"><div class="stat-num">50+</div><div class="stat-label">Years Combined Experience</div></div>
+        <div class="stat-box"><div class="stat-num">$2B+</div><div class="stat-label">Transactions Advised</div></div>
+        <div class="stat-box"><div class="stat-num">200+</div><div class="stat-label">Business Owners Served</div></div>
+        <div class="stat-box"><div class="stat-num">3</div><div class="stat-label">Decades in Private Banking</div></div>
+      </div>
+      <button class="btn-ghost" onclick="showPage('team')" style="margin-top:2.5rem">Meet the Team →</button>
+    </div>
+  </div>
+
+  <footer>
+    <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+      <span class="footer-logo">Graebridge</span>
+      <span class="footer-copy">© 2025 Graebridge Advisory. All rights reserved.</span>
+    </div>
+    <p class="footer-disc">Not a registered investment adviser, broker-dealer, or bank. Advisory services for informational and strategic planning purposes only. Nothing herein constitutes investment, legal, or tax advice.</p>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TEAM
+═══════════════════════════════════════════ -->
+<div class="page" id="page-team">
+
+  <div class="sub-hero">
+    <p class="eyebrow">Our Team</p>
+    <h1 class="display-sm">Institutional Depth.<br><em>Independent Judgment.</em></h1>
+    <div class="rule"></div>
+    <p class="lead">Two principals. Fifty years of combined experience at the intersection of private banking, corporate finance, community banking, and business ownership advisory.</p>
+  </div>
+
+  <div class="section-alt">
+    <div class="container">
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-name">Managing Principal</div>
+          <div class="team-title">Private Banking &amp; Capital Markets · Graebridge</div>
+          <p class="team-bio">With more than two decades spent inside the private banking divisions of major financial institutions, Graebridge's managing principal has directed comprehensive relationships with high-net-worth individuals and business owners across the full spectrum of banking, lending, and investment advisory services.</p>
+          <p class="team-bio">That career has spanned credit structuring, wealth management coordination, and complex transaction advisory — creating a fluency in how institutions think, what they need, and how to navigate them entirely on a client's behalf. The transition to independent advisory was driven by a straightforward conviction: business owners deserve the same caliber of counsel previously reserved for institutional clients, without the institutional constraints that come with it.</p>
+          <p class="team-bio">Graebridge's founding principal brings direct experience in private credit, capital structure advisory, M&amp;A coordination, and the full lifecycle of business-owner banking relationships — from growth financing through liquidity events and generational transitions.</p>
+          <div class="pills">
+            <span class="pill">Private Banking</span>
+            <span class="pill">Credit Structuring</span>
+            <span class="pill">Capital Markets</span>
+            <span class="pill">Wealth Advisory</span>
+            <span class="pill">Transaction Advisory</span>
+            <span class="pill">Business Owner Advisory</span>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-name">Principal, Graebridge</div>
+          <div class="team-title">Business Coaching &amp; Community Banking</div>
+          <p class="team-bio">Graebridge's second principal brings a distinct and deeply complementary perspective — shaped by a career that has moved between community banking leadership, executive business coaching, and the practical realities of helping owners build enterprises worth owning and, ultimately, worth selling.</p>
+          <p class="team-bio">With years of direct engagement with small and mid-size business owners, this principal's coaching practice is grounded in the financial literacy that most business coaching lacks — a working understanding of how the numbers behind a business determine what a buyer, bank, or partner will ultimately pay for it.</p>
+          <p class="team-bio">A community banking background provides a nuanced appreciation for the credit and relationship dynamics most relevant to owner-operated businesses — and for how to structure advisory engagements that align with the way business owners actually think and make decisions.</p>
+          <div class="pills">
+            <span class="pill">Business Coaching</span>
+            <span class="pill">Community Banking</span>
+            <span class="pill">Enterprise Value</span>
+            <span class="pill">Owner Development</span>
+            <span class="pill">Operational Strategy</span>
+            <span class="pill">Leadership Development</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="stat-row" style="max-width:900px;margin:0 auto 4rem">
+        <div class="stat-box"><div class="stat-num">50+</div><div class="stat-label">Years Combined Experience</div></div>
+        <div class="stat-box"><div class="stat-num">$2B+</div><div class="stat-label">Transactions Advised</div></div>
+        <div class="stat-box"><div class="stat-num">200+</div><div class="stat-label">Business Owners Served</div></div>
+        <div class="stat-box"><div class="stat-num">3</div><div class="stat-label">Decades in Private Banking</div></div>
+      </div>
+      <div class="two-col">
+        <div>
+          <p class="eyebrow">Why This Partnership</p>
+          <h2 class="h2">Two Disciplines, One Integrated Practice</h2>
+          <div class="rule left"></div>
+          <p class="body-text">Most advisory firms specialize in either financial services or business coaching. Graebridge was built on the conviction that the most consequential outcomes for business owners happen at the intersection of both — where strategic clarity meets financial sophistication.</p>
+          <br>
+          <p class="body-text">The combination of deep private banking experience and hands-on business coaching practice is genuinely rare. It allows Graebridge to engage at every level of the owner's world — from the credit facility to the coaching conversation, from the balance sheet to the succession plan.</p>
+          <br>
+          <button class="btn-primary" onclick="showPage('contact')" style="margin-top:0.5rem">Begin a Conversation</button>
+        </div>
+        <div>
+          <p class="quote-block">"Business owners don't need more advisors who understand one dimension of their world. They need one team that understands all of it — and has the experience to act on that understanding."<span class="quote-attr">Graebridge Partnership Principles</span></p>
+          <br>
+          <p class="body-text" style="margin-top:1.5rem">Together, Graebridge's principals bring experience spanning major money-center banks, community institutions, corporate transactions, and direct business-owner coaching — making the firm genuinely equipped to serve the full arc of ownership.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+      <span class="footer-logo">Graebridge</span>
+      <span class="footer-copy">© 2025 Graebridge Advisory. All rights reserved.</span>
+    </div>
+    <p class="footer-disc">Not a registered investment adviser, broker-dealer, or bank. Nothing herein constitutes investment, legal, or tax advice.</p>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PRIVATE BANKING
+═══════════════════════════════════════════ -->
+<div class="page" id="page-banking">
+  <div class="sub-hero">
+    <p class="eyebrow">Service · 01</p>
+    <h1 class="display-sm">Private Banking<br><em>&amp; Credit</em></h1>
+    <div class="rule"></div>
+    <p class="lead">Structured credit, working capital, and tailored lending that moves at the pace of business. Graebridge brings institutional banking expertise to bear exclusively in your interest.</p>
+  </div>
+  <div class="section-alt">
+    <div class="container">
+      <div class="service-intro">
+        <div>
+          <p class="eyebrow">What We Provide</p>
+          <h2 class="h2">Banking That Understands the Business Behind the Balance Sheet</h2>
+          <div class="rule left"></div>
+          <p class="body-text">Access to sophisticated credit is often the single most important enabler of business growth — and the most poorly navigated relationship most owners maintain. Graebridge draws on deep private banking experience to structure credit facilities, negotiate terms, and coordinate banking relationships that serve long-term business objectives rather than short-term institutional priorities.</p>
+          <br>
+          <p class="body-text">We work alongside your private banker — or help you find the right one — as the advisor who ensures every credit relationship is structured optimally and deployed strategically.</p>
+        </div>
+        <div>
+          <p class="quote-block">"Most business owners accept the terms their bank offers. The ones who understand what is negotiable — and how to negotiate it — build businesses that look entirely different a decade later."<span class="quote-attr">On Private Credit</span></p>
+        </div>
+      </div>
+      <div class="three-col">
+        <div class="card-alt"><div class="card-num">01</div><div class="h3">Credit Structuring &amp; Negotiation</div><p class="body-text" style="font-size:0.8rem">Understanding and optimizing the terms, covenants, and structure of every credit facility — from revolving lines to term debt.</p><ul class="bullet-list"><li>Facility structure optimization</li><li>Covenant negotiation</li><li>Collateral strategy</li><li>Rate and fee reduction</li><li>Multi-bank coordination</li></ul></div>
+        <div class="card-alt"><div class="card-num">02</div><div class="h3">Working Capital Solutions</div><p class="body-text" style="font-size:0.8rem">Ensuring the business always has the liquidity it needs — structured around the actual cash flow cycle, not a generic template.</p><ul class="bullet-list"><li>Revolving credit facilities</li><li>Invoice and receivables financing</li><li>Inventory financing</li><li>Seasonal liquidity planning</li><li>Cash flow forecasting support</li></ul></div>
+        <div class="card-alt"><div class="card-num">03</div><div class="h3">Asset-Backed &amp; Specialty Lending</div><p class="body-text" style="font-size:0.8rem">Accessing solutions beyond standard commercial banking — structured around the unique assets of the business.</p><ul class="bullet-list"><li>Real estate-backed lending</li><li>Equipment and asset finance</li><li>SBA and government programs</li><li>Private placement debt</li><li>Mezzanine financing</li></ul></div>
+        <div class="card-alt"><div class="card-num">04</div><div class="h3">Letters of Credit &amp; Guarantees</div><p class="body-text" style="font-size:0.8rem">Supporting domestic and international business relationships with the credit instruments that make them possible.</p><ul class="bullet-list"><li>Standby letters of credit</li><li>Commercial LCs for trade</li><li>Performance bonds</li><li>Surety coordination</li></ul></div>
+        <div class="card-alt"><div class="card-num">05</div><div class="h3">Banking Relationship Strategy</div><p class="body-text" style="font-size:0.8rem">Building and managing banking relationships as strategic assets — ensuring your bank grows with the business.</p><ul class="bullet-list"><li>Bank selection and transitions</li><li>Relationship manager positioning</li><li>Credit presentation coaching</li><li>Multi-bank strategy</li></ul></div>
+        <div class="card-alt"><div class="card-num">06</div><div class="h3">Acquisition &amp; Growth Financing</div><p class="body-text" style="font-size:0.8rem">Structuring and sourcing the capital required to pursue inorganic growth — from add-on acquisitions to platform investments.</p><ul class="bullet-list"><li>Acquisition term debt</li><li>Seller note structuring</li><li>Earnout financing</li><li>Equity co-investment sourcing</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="section"><div class="container" style="text-align:center"><p class="eyebrow">Ready to Explore</p><h2 class="h2" style="max-width:460px;margin:0 auto 1rem">Start with a Confidential Conversation</h2><div class="rule"></div><div class="btn-row" style="justify-content:center;margin-top:1.5rem"><button class="btn-primary" onclick="showPage('contact')">Request a Consultation</button><button class="btn-ghost" onclick="showPage('home')">Back to Home</button></div></div></div>
+  <footer><div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap"><span class="footer-logo">Graebridge</span><span class="footer-copy">© 2025 Graebridge Advisory</span></div><p class="footer-disc">Not a registered investment adviser, broker-dealer, or bank. Nothing herein constitutes investment, legal, or tax advice.</p></footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     BUSINESS COACHING
+═══════════════════════════════════════════ -->
+<div class="page" id="page-coaching">
+  <div class="sub-hero">
+    <p class="eyebrow">Service · 02</p>
+    <h1 class="display-sm">Business Coaching<br><em>&amp; Value Creation</em></h1>
+    <div class="rule"></div>
+    <p class="lead">The work that happens between today and the exit. Strategic and operational coaching that builds measurable enterprise value — grounded in financial sophistication most business coaches never bring.</p>
+  </div>
+  <div class="section-alt">
+    <div class="container">
+      <div class="service-intro">
+        <div>
+          <p class="eyebrow">The Graebridge Difference</p>
+          <h2 class="h2">Coaching Rooted in How Value Is Actually Built</h2>
+          <div class="rule left"></div>
+          <p class="body-text">Most business coaching focuses on leadership habits and productivity. Most financial advisory focuses on what has already been created. Graebridge's business coaching sits at the intersection — working on the strategic and operational improvements that translate into the metrics a buyer, bank, or partner will evaluate when the moment arrives.</p>
+          <br>
+          <p class="body-text">Our principals have sat across from hundreds of business owners — and have seen precisely which decisions compound into lasting value and which ones erode it quietly over time.</p>
+        </div>
+        <div>
+          <p class="quote-block">"Value is built in the business long before it is realized in a transaction. The owners who understand that — and act on it early — are the ones who negotiate from strength when it matters most."<span class="quote-attr">On Business Value Creation</span></p>
+        </div>
+      </div>
+      <div class="three-col">
+        <div class="card-alt"><div class="card-num">01</div><div class="h3">Owner Clarity &amp; Strategic Focus</div><p class="body-text" style="font-size:0.8rem">Helping leaders step back, define what they actually want, and build a business that serves those goals — not the other way around.</p><ul class="bullet-list"><li>Personal and enterprise vision</li><li>CEO role clarity and effectiveness</li><li>Decision-making frameworks</li><li>Time leverage and delegation</li><li>Removing founder dependency</li></ul></div>
+        <div class="card-alt"><div class="card-num">02</div><div class="h3">Enterprise Value Engineering</div><p class="body-text" style="font-size:0.8rem">Identifying and prioritizing the drivers that determine what the business is worth to an outside party.</p><ul class="bullet-list"><li>Value driver identification</li><li>EBITDA quality improvement</li><li>Customer concentration reduction</li><li>Revenue predictability &amp; recurring streams</li><li>Management bench strength</li></ul></div>
+        <div class="card-alt"><div class="card-num">03</div><div class="h3">Leadership &amp; Organizational Development</div><p class="body-text" style="font-size:0.8rem">Developing the people and structures needed for the next stage of growth — without the founder at the center of everything.</p><ul class="bullet-list"><li>Executive team development</li><li>Accountability systems &amp; scorecards</li><li>Hiring and retention strategy</li><li>Internal succession planning</li><li>Culture and performance alignment</li></ul></div>
+        <div class="card-alt"><div class="card-num">04</div><div class="h3">Growth Strategy &amp; Capital Allocation</div><p class="body-text" style="font-size:0.8rem">Directing capital and attention toward the opportunities that genuinely compound enterprise value over time.</p><ul class="bullet-list"><li>Organic growth prioritization</li><li>M&amp;A target identification</li><li>New market and product evaluation</li><li>Capital allocation discipline</li><li>Return on invested capital focus</li></ul></div>
+        <div class="card-alt"><div class="card-num">05</div><div class="h3">Financial Literacy for Owners</div><p class="body-text" style="font-size:0.8rem">Building the financial fluency that allows owners to lead from the numbers — not around them.</p><ul class="bullet-list"><li>Financial statement mastery</li><li>Cash flow management discipline</li><li>Pricing power and margin analysis</li><li>Budget and forecast ownership</li><li>Banking relationship leverage</li></ul></div>
+        <div class="card-alt"><div class="card-num">06</div><div class="h3">Operational Systems &amp; Scalability</div><p class="body-text" style="font-size:0.8rem">Building the infrastructure that allows a business to grow without breaking — and to run without the owner in every room.</p><ul class="bullet-list"><li>Process documentation and SOPs</li><li>KPI framework design</li><li>Technology and systems evaluation</li><li>Vendor and partner strategy</li><li>Scalable delivery models</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="section"><div class="container" style="text-align:center"><p class="eyebrow">Ready to Explore</p><h2 class="h2" style="max-width:460px;margin:0 auto 1rem">Start with a Confidential Conversation</h2><div class="rule"></div><div class="btn-row" style="justify-content:center;margin-top:1.5rem"><button class="btn-primary" onclick="showPage('contact')">Request a Consultation</button><button class="btn-ghost" onclick="showPage('home')">Back to Home</button></div></div></div>
+  <footer><div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap"><span class="footer-logo">Graebridge</span><span class="footer-copy">© 2025 Graebridge Advisory</span></div><p class="footer-disc">Not a registered investment adviser, broker-dealer, or bank. Nothing herein constitutes investment, legal, or tax advice.</p></footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     EXIT PLANNING
+═══════════════════════════════════════════ -->
+<div class="page" id="page-exit">
+  <div class="sub-hero">
+    <p class="eyebrow">Service · 03</p>
+    <h1 class="display-sm">Exit Planning<br><em>&amp; M&amp;A Advisory</em></h1>
+    <div class="rule"></div>
+    <p class="lead">Exits are won or lost years before a transaction begins. Graebridge prepares owners and their businesses so that when the moment arrives, they negotiate from strength — not urgency.</p>
+  </div>
+  <div class="section-alt">
+    <div class="container">
+      <div class="service-intro">
+        <div>
+          <p class="eyebrow">Our Approach</p>
+          <h2 class="h2">Preparation Is the Only Competitive Advantage in a Transaction</h2>
+          <div class="rule left"></div>
+          <p class="body-text">Most business owners spend a lifetime building something and then rush the most consequential transaction they will ever execute. Buyers and their advisors are professional. Sellers, almost by definition, are not — unless they have prepared with the same rigor.</p>
+          <br>
+          <p class="body-text">Graebridge brings transaction experience from both sides of the table. We prepare owners financially, operationally, and personally — and stay engaged through the close to ensure the outcome reflects the value that was actually built.</p>
+        </div>
+        <div>
+          <p class="quote-block">"Every transaction eventually reaches the same question: how well did the seller prepare? The answer determines everything — price, terms, timeline, and whether the owner regrets it."<span class="quote-attr">On Exit Preparation</span></p>
+        </div>
+      </div>
+      <div class="three-col">
+        <div class="card-alt"><div class="card-num">01</div><div class="h3">Business Readiness Assessment</div><p class="body-text" style="font-size:0.8rem">An honest evaluation of where the business stands relative to buyer expectations — and a prioritized roadmap to close the gaps.</p><ul class="bullet-list"><li>Financial quality of earnings prep</li><li>Operational due diligence readiness</li><li>Legal and structural clean-up</li><li>Management dependency assessment</li><li>Customer and revenue quality review</li></ul></div>
+        <div class="card-alt"><div class="card-num">02</div><div class="h3">Transaction Positioning &amp; Story</div><p class="body-text" style="font-size:0.8rem">Crafting the narrative that positions the business optimally — for the right buyers, at the right time.</p><ul class="bullet-list"><li>Buyer universe mapping</li><li>Confidential information memo</li><li>Growth thesis development</li><li>Management presentation coaching</li><li>Timing and market positioning</li></ul></div>
+        <div class="card-alt"><div class="card-num">03</div><div class="h3">Deal Process Management</div><p class="body-text" style="font-size:0.8rem">Coordinating the transaction process to maintain leverage and protect the owner through every stage.</p><ul class="bullet-list"><li>Advisor selection and coordination</li><li>LOI review and negotiation support</li><li>Due diligence management</li><li>Deal structure optimization</li><li>Closing coordination</li></ul></div>
+        <div class="card-alt"><div class="card-num">04</div><div class="h3">Tax-Efficient Exit Structuring</div><p class="body-text" style="font-size:0.8rem">Designing the transaction structure that maximizes after-tax proceeds — coordinated with legal and tax counsel.</p><ul class="bullet-list"><li>Asset vs. stock sale analysis</li><li>Installment sale planning</li><li>Charitable giving at exit</li><li>Entity restructuring pre-transaction</li></ul></div>
+        <div class="card-alt"><div class="card-num">05</div><div class="h3">Alternative Exit Structures</div><p class="body-text" style="font-size:0.8rem">Evaluating exits beyond the traditional third-party sale — for owners with different priorities.</p><ul class="bullet-list"><li>Management buyout facilitation</li><li>ESOP advisory</li><li>Family transfer planning</li><li>Recapitalization strategy</li><li>Minority investment structures</li></ul></div>
+        <div class="card-alt"><div class="card-num">06</div><div class="h3">Owner Transition Preparation</div><p class="body-text" style="font-size:0.8rem">Preparing the owner — not just the business — for what comes after. Identity, purpose, and financial life post-transaction.</p><ul class="bullet-list"><li>Post-exit financial architecture</li><li>Personal identity and purpose work</li><li>Earnout and transition management</li><li>Reinvestment and next chapter planning</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="section"><div class="container" style="text-align:center"><p class="eyebrow">Ready to Explore</p><h2 class="h2" style="max-width:460px;margin:0 auto 1rem">Start with a Confidential Conversation</h2><div class="rule"></div><div class="btn-row" style="justify-content:center;margin-top:1.5rem"><button class="btn-primary" onclick="showPage('contact')">Request a Consultation</button><button class="btn-ghost" onclick="showPage('home')">Back to Home</button></div></div></div>
+  <footer><div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap"><span class="footer-logo">Graebridge</span><span class="footer-copy">© 2025 Graebridge Advisory</span></div><p class="footer-disc">Not a registered investment adviser, broker-dealer, or bank. Nothing herein constitutes investment, legal, or tax advice.</p></footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     WEALTH INTEGRATION
+═══════════════════════════════════════════ -->
+<div class="page" id="page-wealth">
+  <div class="sub-hero">
+    <p class="eyebrow">Service · 04</p>
+    <h1 class="display-sm">Wealth<br><em>Integration</em></h1>
+    <div class="rule"></div>
+    <p class="lead">For most business owners, the business is the wealth. Graebridge bridges the two — building a unified financial architecture that treats business assets and personal wealth as the single picture they actually are.</p>
+  </div>
+  <div class="section-alt">
+    <div class="container">
+      <div class="service-intro">
+        <div>
+          <p class="eyebrow">The Integration Gap</p>
+          <h2 class="h2">Most Owners Have Advisors. Few Have Integration.</h2>
+          <div class="rule left"></div>
+          <p class="body-text">Business owners typically maintain separate relationships for company finances, personal investments, insurance, and estate planning. Each advisor optimizes their own domain. No one is optimizing the whole — and the gaps between them are where the most value is lost.</p>
+          <br>
+          <p class="body-text">Graebridge serves as the integrating advisor — ensuring that business cash flows, personal investment strategy, liquidity planning, and tax positioning are designed as a coherent system rather than a collection of siloed relationships.</p>
+        </div>
+        <div><p class="quote-block">"Most business owners are asset-rich and advice-poor. Not because they lack advisors — but because no one is looking at the whole picture at once."<span class="quote-attr">On Wealth Integration</span></p></div>
+      </div>
+      <div class="two-col-grid">
+        <div class="card-alt"><div class="card-num">01</div><div class="h3">Business-Owner Investment Strategy</div><p class="body-text" style="font-size:0.8rem">Investment strategy designed around the realities of ownership — liquidity constraints, concentration risk, and the timeline to a potential exit.</p><ul class="bullet-list"><li>Portfolio construction around business exposure</li><li>Liquidity reserve strategy</li><li>Risk tolerance calibrated to business stage</li><li>Tax-efficient investment vehicles</li></ul></div>
+        <div class="card-alt"><div class="card-num">02</div><div class="h3">Concentrated Position Management</div><p class="body-text" style="font-size:0.8rem">Addressing the single largest risk most business owners carry — nearly all of their net worth in a single, illiquid asset.</p><ul class="bullet-list"><li>Diversification strategy and timing</li><li>Hedging and collar structures</li><li>Exchange funds where applicable</li><li>Systematic liquidity creation</li></ul></div>
+        <div class="card-alt"><div class="card-num">03</div><div class="h3">Liquidity Event Planning</div><p class="body-text" style="font-size:0.8rem">Preparing financially and strategically for the inflection point when business equity becomes investable capital.</p><ul class="bullet-list"><li>Pre-transaction tax planning</li><li>Investment policy statement development</li><li>Advisor selection for post-liquidity management</li><li>Charitable and legacy planning integration</li></ul></div>
+        <div class="card-alt"><div class="card-num">04</div><div class="h3">Real Estate &amp; Alternatives</div><p class="body-text" style="font-size:0.8rem">Evaluating and incorporating real assets and alternative investments in the context of the owner's total financial picture.</p><ul class="bullet-list"><li>Commercial real estate strategy</li><li>Private equity and venture exposure</li><li>Real assets and infrastructure</li><li>Operating real estate optimization</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="section"><div class="container" style="text-align:center"><p class="eyebrow">Ready to Explore</p><h2 class="h2" style="max-width:460px;margin:0 auto 1rem">Start with a Confidential Conversation</h2><div class="rule"></div><div class="btn-row" style="justify-content:center;margin-top:1.5rem"><button class="btn-primary" onclick="showPage('contact')">Request a Consultation</button><button class="btn-ghost" onclick="showPage('home')">Back to Home</button></div></div></div>
+  <footer><div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap"><span class="footer-logo">Graebridge</span><span class="footer-copy">© 2025 Graebridge Advisory</span></div><p class="footer-disc">Not a registered investment adviser, broker-dealer, or bank. Nothing herein constitutes investment, legal, or tax advice.</p></footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     FAMILY & LEGACY
+═══════════════════════════════════════════ -->
+<div class="page" id="page-legacy">
+  <div class="sub-hero">
+    <p class="eyebrow">Service · 05</p>
+    <h1 class="display-sm">Family &amp;<br><em>Legacy Planning</em></h1>
+    <div class="rule"></div>
+    <p class="lead">The most consequential decisions a business owner makes are ultimately about people — family, employees, community, and the values they want to persist beyond their own tenure.</p>
+  </div>
+  <div class="section-alt">
+    <div class="container">
+      <div class="service-intro">
+        <div>
+          <p class="eyebrow">Beyond the Transaction</p>
+          <h2 class="h2">Wealth That Reflects Who You Are and What You Built</h2>
+          <div class="rule left"></div>
+          <p class="body-text">Estate planning, succession, and legacy work are often treated as legal exercises — documents to be drafted and filed. Graebridge approaches them as strategic and deeply personal decisions that deserve the same rigor and intentionality as the business itself.</p>
+          <br>
+          <p class="body-text">We work alongside estate attorneys, CPAs, and family advisors to ensure the financial and legal structures created actually reflect the owner's intentions — and hold together across generations and changing circumstances.</p>
+        </div>
+        <div><p class="quote-block">"The businesses that survive generational transitions are rarely the ones with the best legal documents. They are the ones where the family had the harder conversations first — and made intentional choices."<span class="quote-attr">On Family &amp; Legacy</span></p></div>
+      </div>
+      <div class="two-col-grid">
+        <div class="card-alt"><div class="card-num">01</div><div class="h3">Estate &amp; Succession Planning</div><p class="body-text" style="font-size:0.8rem">Designing the legal and financial architecture that transfers wealth and enterprise with minimal friction and maximum intention.</p><ul class="bullet-list"><li>Estate plan review and coordination</li><li>Business succession structure</li><li>Buy-sell agreement design</li><li>Trustee and executor selection</li></ul></div>
+        <div class="card-alt"><div class="card-num">02</div><div class="h3">Family Governance</div><p class="body-text" style="font-size:0.8rem">Building the frameworks that allow families to make decisions together — about the business, the wealth, and their shared future.</p><ul class="bullet-list"><li>Family council design</li><li>Decision-making protocols</li><li>Conflict resolution frameworks</li><li>Family mission and values articulation</li></ul></div>
+        <div class="card-alt"><div class="card-num">03</div><div class="h3">Charitable Giving &amp; Impact</div><p class="body-text" style="font-size:0.8rem">Integrating philanthropic goals with the financial and estate plan — creating impact without sacrificing the owner's other objectives.</p><ul class="bullet-list"><li>Donor-advised fund strategy</li><li>Private foundation advisory</li><li>Charitable remainder trusts</li><li>Giving at liquidity events</li></ul></div>
+        <div class="card-alt"><div class="card-num">04</div><div class="h3">Next-Generation Preparation</div><p class="body-text" style="font-size:0.8rem">Preparing inheritors — practically and emotionally — to receive, steward, and build on what has been created.</p><ul class="bullet-list"><li>Financial literacy for inheritors</li><li>Governance role preparation</li><li>Career and purpose coaching</li><li>Wealth transition communication</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="section"><div class="container" style="text-align:center"><p class="eyebrow">Ready to Explore</p><h2 class="h2" style="max-width:460px;margin:0 auto 1rem">Start with a Confidential Conversation</h2><div class="rule"></div><div class="btn-row" style="justify-content:center;margin-top:1.5rem"><button class="btn-primary" onclick="showPage('contact')">Request a Consultation</button><button class="btn-ghost" onclick="showPage('home')">Back to Home</button></div></div></div>
+  <footer><div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap"><span class="footer-logo">Graebridge</span><span class="footer-copy">© 2025 Graebridge Advisory</span></div><p class="footer-disc">Not a registered investment adviser, broker-dealer, or bank. Nothing herein constitutes investment, legal, or tax advice.</p></footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TREASURY & RISK
+═══════════════════════════════════════════ -->
+<div class="page" id="page-treasury">
+  <div class="sub-hero">
+    <p class="eyebrow">Service · 06</p>
+    <h1 class="display-sm">Treasury &amp;<br><em>Risk Management</em></h1>
+    <div class="rule"></div>
+    <p class="lead">The exposures that accumulate quietly — in currency, rates, concentration, and operational risk — are rarely the ones owners think about until they become problems. Graebridge addresses them proactively.</p>
+  </div>
+  <div class="section-alt">
+    <div class="container">
+      <div class="service-intro">
+        <div>
+          <p class="eyebrow">The Quiet Risks</p>
+          <h2 class="h2">Risk Management Is Where Value Is Preserved</h2>
+          <div class="rule left"></div>
+          <p class="body-text">Most business owners focus on value creation. Risk management — the systematic identification and mitigation of the exposures that can quietly destroy what has been built — receives far less attention. Graebridge addresses both sides of the ledger.</p>
+          <br>
+          <p class="body-text">We bring institutional-grade risk frameworks to owner-operated businesses — not as a compliance exercise, but as a strategic discipline that protects enterprise value and gives owners the confidence to grow aggressively.</p>
+        </div>
+        <div><p class="quote-block">"Every business has risks it can see and risks it cannot. The ones it cannot see are almost always the more dangerous — and they are almost always addressable with the right framework."<span class="quote-attr">On Risk Management</span></p></div>
+      </div>
+      <div class="three-col">
+        <div class="card-alt"><div class="card-num">01</div><div class="h3">Interest Rate Strategy</div><p class="body-text" style="font-size:0.8rem">Managing floating rate exposure across credit facilities — protecting cash flow from rate volatility.</p><ul class="bullet-list"><li>Rate sensitivity analysis</li><li>Swap and cap strategy</li><li>Fixed vs. floating optimization</li><li>Refinancing timing</li></ul></div>
+        <div class="card-alt"><div class="card-num">02</div><div class="h3">Foreign Exchange Management</div><p class="body-text" style="font-size:0.8rem">Protecting margins and cash flows for businesses with international customers, suppliers, or partners.</p><ul class="bullet-list"><li>FX exposure mapping</li><li>Forward and option strategy</li><li>Natural hedge identification</li><li>Multi-currency banking</li></ul></div>
+        <div class="card-alt"><div class="card-num">03</div><div class="h3">Insurance Architecture</div><p class="body-text" style="font-size:0.8rem">Reviewing the total insurance program to ensure it reflects the actual risk profile — not generic coverage.</p><ul class="bullet-list"><li>Coverage gap analysis</li><li>Key-person life and disability</li><li>D&amp;O and EPLI review</li><li>Cyber and operational risk</li></ul></div>
+        <div class="card-alt"><div class="card-num">04</div><div class="h3">Key-Person Risk Mitigation</div><p class="body-text" style="font-size:0.8rem">Protecting the business — and its value — from the departure, incapacity, or death of critical people.</p><ul class="bullet-list"><li>Key-person identification</li><li>Succession and backup planning</li><li>Retention structure design</li><li>Insurance-funded protection</li></ul></div>
+        <div class="card-alt"><div class="card-num">05</div><div class="h3">Revenue Concentration Risk</div><p class="body-text" style="font-size:0.8rem">Addressing the risk that most frequently derails valuations — revenue depending on too few customers.</p><ul class="bullet-list"><li>Concentration risk quantification</li><li>Diversification strategy</li><li>Customer retention programs</li><li>Contract and relationship structuring</li></ul></div>
+        <div class="card-alt"><div class="card-num">06</div><div class="h3">Business Continuity Planning</div><p class="body-text" style="font-size:0.8rem">Ensuring the business can continue to operate — and protect its value — through disruptions of every kind.</p><ul class="bullet-list"><li>Operational resilience review</li><li>Vendor and supply chain risk</li><li>Technology and data risk</li><li>Continuity plan development</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="section"><div class="container" style="text-align:center"><p class="eyebrow">Ready to Explore</p><h2 class="h2" style="max-width:460px;margin:0 auto 1rem">Start with a Confidential Conversation</h2><div class="rule"></div><div class="btn-row" style="justify-content:center;margin-top:1.5rem"><button class="btn-primary" onclick="showPage('contact')">Request a Consultation</button><button class="btn-ghost" onclick="showPage('home')">Back to Home</button></div></div></div>
+  <footer><div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap"><span class="footer-logo">Graebridge</span><span class="footer-copy">© 2025 Graebridge Advisory</span></div><p class="footer-disc">Not a registered investment adviser, broker-dealer, or bank. Nothing herein constitutes investment, legal, or tax advice.</p></footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     CONTACT
+═══════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="sub-hero" style="min-height:42vh">
+    <p class="eyebrow">Contact</p>
+    <h1 class="display-sm">Begin a<br><em>Conversation</em></h1>
+    <div class="rule"></div>
+    <p class="lead">All inquiries are handled in complete confidence. There is no obligation, no pitch, and no pressure — only an honest conversation about whether Graebridge can be genuinely useful.</p>
+  </div>
+  <div class="section-alt">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <p class="eyebrow">Send an Inquiry</p>
+          <h2 class="h2" style="font-size:1.5rem;margin-bottom:1.75rem">We respond within one business day</h2>
+          <div class="form-group"><label class="form-label">Your Name</label><input type="text" class="form-input" placeholder="Full name"></div>
+          <div class="form-group"><label class="form-label">Organization</label><input type="text" class="form-input" placeholder="Company or institution"></div>
+          <div class="form-group"><label class="form-label">Email Address</label><input type="email" class="form-input" placeholder="your@email.com"></div>
+          <div class="form-group"><label class="form-label">Phone (optional)</label><input type="tel" class="form-input" placeholder="(000) 000-0000"></div>
+          <div class="form-group">
+            <label class="form-label">How did you hear about us?</label>
+            <select class="form-input"><option value="">Select one</option><option>Private banking referral</option><option>Professional referral</option><option>Direct outreach</option><option>Other</option></select>
+          </div>
+          <div class="form-group"><label class="form-label">What brings you to Graebridge?</label><textarea class="form-input" placeholder="Briefly describe what you are working through or hoping to explore..."></textarea></div>
+          <button class="btn-primary" style="width:100%">Submit Inquiry</button>
+        </div>
+        <div>
+          <div style="margin-bottom:2rem">
+            <div class="ci-label">General Inquiries</div>
+            <div class="ci-val">inquiries@graebridge.com</div>
+            <div class="ci-label">Banking Partner Inquiries</div>
+            <div class="ci-val">partners@graebridge.com</div>
+            <div class="ci-label">Approach</div>
+            <div class="ci-val">Confidential · No obligation</div>
+          </div>
+          <div style="border-top:0.5px solid rgba(184,192,204,0.1);padding-top:2rem">
+            <p class="quote-block" style="font-size:1.05rem">"We work with a limited number of client relationships to ensure the depth of attention each deserves. Introductory conversations are where every one of them begins."<span class="quote-attr">On Engagement</span></p>
+          </div>
+          <div style="margin-top:2.5rem;padding:1.5rem;border:0.5px solid rgba(184,147,58,0.18)">
+            <p class="tag" style="margin-bottom:0.6rem">For Private Banking Professionals</p>
+            <p class="body-text" style="font-size:0.82rem">If you are a private banking professional exploring Graebridge as an advisory resource for your clients, we welcome that conversation at partners@graebridge.com. Our referral relationships are built on mutual trust and the quality of outcomes we consistently deliver.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+      <span class="footer-logo">Graebridge</span>
+      <span class="footer-copy">© 2025 Graebridge Advisory. All rights reserved.</span>
+    </div>
+    <p class="footer-disc">Not a registered investment adviser, broker-dealer, or bank. Advisory services for informational and strategic planning purposes only. Nothing herein constitutes investment, legal, or tax advice.</p>
+  </footer>
+</div>
+
+<!-- ═══ JS ═══ -->
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  var page = document.getElementById('page-' + id);
+  if (page) { page.classList.add('active'); }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleMobile() {
+  var m = document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+}
+
+function closeMobile() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+document.addEventListener('click', function(e) {
+  var menu = document.getElementById('mobileMenu');
+  var hamburger = document.querySelector('.nav-hamburger');
+  if (menu.classList.contains('open') && !menu.contains(e.target) && !hamburger.contains(e.target)) {
+    menu.classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
